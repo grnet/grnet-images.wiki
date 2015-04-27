@@ -6,7 +6,7 @@ Currently, the following OSes are offered by grnet:
 * [Fedora](https://github.com/grnet/grnet-images/wiki#fedora)
 
 ## Debian Base
-A Debian Wheezy system with only the basic packages installed and the following extra configuration:
+A Debian Wheezy system with only the basic packages installed and the following extra configuration, before running snf-image-creator:
 
 * The following extra services are installed:
   * The ACPI Daemon:`apt-get install acpid`
@@ -41,7 +41,7 @@ A Debian Wheezy system with only the basic packages installed and the following 
 * Cleared the local apt reporistory: `apt-get clean`
 
 # Debian Desktop
-Debian Desktop is a Debian Wheezy system. The image is created by running a net-install and choosing only to install "Standard system utilities" and "Graphical desktop environment", with the following extra configurations:
+Debian Desktop is a Debian Wheezy system. The image is created by running a net-install and choosing only to install "Standard system utilities" and "Graphical desktop environment", with the following extra configurations before running snf-image-creator:
 
 * A user with name `User` and username `user` is created
 * The following extra packages are installed:
@@ -70,7 +70,7 @@ Debian Desktop is a Debian Wheezy system. The image is created by running a net-
 * Cleared the local apt reporistory: `apt-get clean`
 
 ## CentOS
-CentOS is a really basic (minimal) CentOS 7.0 system which was created using the netinstall CD. The following extra changes were made:
+CentOS is a really basic (minimal) CentOS 7.0 system which was created using the netinstall CD. The following extra changes were made before running snf-image-creator:
 
 * The following services were installed:
   * The ACPI Daemon: `yum install acpid`
@@ -111,7 +111,7 @@ CentOS is a really basic (minimal) CentOS 7.0 system which was created using the
 * Cleaned the yum cache: `yum clean all`
 
 ## Fedora
-The image is based on the Fedora 21 MATE Compiz spin. The following extra configurations where made:
+The image is based on the Fedora 21 MATE Compiz spin. The following extra configurations where made before running snf-image-creator:
 
 * A setarated `/boot` partition was added during the installation process
 * A unprivileged user with username `user` was added during the installation process
