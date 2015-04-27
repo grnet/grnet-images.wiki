@@ -1,5 +1,7 @@
 # Predefined Images
 Currently, the following OSes are offered by grnet:
+* [Debian Base](https://github.com/grnet/grnet-images/wiki#debian-base)
+
 ## Debian Base
 A Debian Wheezy system with only the basic packages installed and the following extra configuration:
 ### The following extra services are installed:
