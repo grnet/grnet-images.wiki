@@ -7,6 +7,7 @@ A Debian Wheezy system with only the basic packages installed and the following 
 * The OpenSSH server:`apt-get install openssh-server`
 * The Network Time Protocol daemon:`apt-get install ntp`
 * The Network Manager:`apt-get install network-manager --no-install-recommends`
+
 ### Support for greek is added:
 ```
 dpkg-reconfigure locales
