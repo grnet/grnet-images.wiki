@@ -3,7 +3,8 @@ Currently, the following OSes are offered by grnet:
 * [Debian Base](https://github.com/grnet/grnet-images/wiki#debian-base)
 * [Debian Desktop](https://github.com/grnet/grnet-images/wiki#debian-desktop)
 * [CentOS](https://github.com/grnet/grnet-images/wiki#centos)
-* [Fedora](https://github.com/grnet/grnet-images/wiki#fedora)
+* [Fedora Desktop](https://github.com/grnet/grnet-images/wiki#fedora-desktop)
+* [Ubuntu Desktop](https://github.com/grnet/grnet-images/wiki#ubuntu-desktop)
 
 ## Debian Base
 A Debian Wheezy system with only the basic packages installed and the following extra configuration, before running snf-image-creator:
@@ -47,6 +48,7 @@ Debian Desktop is a Debian Wheezy system. The image is created by running a net-
 * The following extra packages are installed:
   * The OpenSSH server:`apt-get install openssh-server`
   * The Network Time Protocol daemon:`apt-get install ntp`
+  * X2Go server: `apt-get install x2goserver`
 * Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
 * Used `ftp.cc.uor.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
 * Support for greek is added:
@@ -110,7 +112,7 @@ CentOS is a really basic (minimal) CentOS 7.0 system which was created using the
 * Did a full update: `yum upgrade`
 * Cleaned the yum cache: `yum clean all`
 
-## Fedora
+## Fedora Desktop
 The image is based on the Fedora 21 MATE Compiz spin. The following extra configurations where made before running snf-image-creator:
 
 * A setarated `/boot` partition was added during the installation process
@@ -144,3 +146,52 @@ The image is based on the Fedora 21 MATE Compiz spin. The following extra config
     ```
 * Did a full update: `yum upgrade`
 * Cleared the yum cache: `yum clean all`
+
+## Ubuntu Desktop
+Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
+
+* A user with username `user` and name `User` was added
+* Grub menu was unhidden by commenting out `GRUB_HIDDEN_TIMEOUT` and `GRUB_HIDDEN_TIMEOUT_QUIET` in `/etc/default/grub` and rerunning:
+
+  ```
+  sudo update-grub
+  ```
+* Changed resolution to 1024x768
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
+  * Appended `video=1024x7681` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+  * Created the file `/etc/X11/xord.conf.d/40-monitor.conf` with the following content:
+
+    ```
+    Section "Monitor"
+      Identifier "VGA-0"
+      Option "PreferredMode" "1024x768"
+    EndSection
+    ```
+* The following extra packages are installed:
+  * The ACPI Daemon:`sudo apt-get install acpid`
+  * The OpenSSH server:`sudo apt-get install openssh-server`
+  * The Network Time Protocol daemon:`sudo apt-get install ntp`
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
+* Used `ftp.cc.uor.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
+* Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key be handled by acpid
+* Installed x2goserver:
+
+  ```
+  sudo add-apt-repository ppa:x2go/stable
+  sudo apt-get update
+  sudo apt-get install x2goserver*
+  ```
+* Added greek locale by executing: `sudo locale-gen el_GR.UTF-8`
+* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
+* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
+* Disabled guest session in lighdm: `sudo sh -c 'printf "[SeatDefaults]\nallow-guest=false\n" >/usr/share/lightdm/lightdm.conf.d/50-no-guest.conf'`
+* Installed MATE and made it the default session by running:
+
+  ```
+  echo "deb http://repo.mate-desktop.org/archive/1.8/ubuntu $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mate-desktop.list
+  wget -qO - http://mirror1.mate-desktop.org/debian/mate-archive-keyring.gpg | sudo apt-key add -
+  sudo apt-get update
+  sudo apt-get install mate-core mate-desktop-environment mate-notification-daemon
+  sudo mv /usr/share/lightdm/lightdm.conf.d/50-ubuntu.conf /usr/share/lightdm/lightdm.conf.d/50-mate.conf
+  sudo sed -i 's/ubuntu/mate/g' /usr/share/lighdm/lightdm.conf.d/50-mate.conf
+  ```
