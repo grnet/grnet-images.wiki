@@ -13,7 +13,7 @@ A Debian Wheezy system with only the basic packages installed and the following 
   * The OpenSSH server:`apt-get install openssh-server`
   * The Network Time Protocol daemon:`apt-get install ntp`
   * The Network Manager:`apt-get install network-manager --no-install-recommends`
-* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manage to manage all the interfaces
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
 * Used `ftp.cc.uor.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
 * Added support for greek:
 
@@ -47,7 +47,7 @@ Debian Desktop is a Debian Wheezy system. The image is created by running a net-
 * The following extra packages are installed:
   * The OpenSSH server:`apt-get install openssh-server`
   * The Network Time Protocol daemon:`apt-get install ntp`
-* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manage to manage all the interfaces
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
 * Used `ftp.cc.uor.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
 * Support for greek is added:
 
