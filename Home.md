@@ -3,6 +3,7 @@ Currently, the following OSes are offered by grnet:
 * [Debian Base](https://github.com/grnet/grnet-images/wiki#debian-base)
 * [Debian Desktop](https://github.com/grnet/grnet-images/wiki#debian-desktop)
 * [CentOS](https://github.com/grnet/grnet-images/wiki#centos)
+* [Fedora](https://github.com/grnet/grnet-images/wiki#fedora)
 
 ## Debian Base
 A Debian Wheezy system with only the basic packages installed and the following extra configuration:
@@ -12,7 +13,9 @@ A Debian Wheezy system with only the basic packages installed and the following 
   * The OpenSSH server:`apt-get install openssh-server`
   * The Network Time Protocol daemon:`apt-get install ntp`
   * The Network Manager:`apt-get install network-manager --no-install-recommends`
-* Support for greek is added:
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manage to manage all the interfaces
+* Used `ftp.cc.uor.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
+* Added support for greek:
 
   ```
   dpkg-reconfigure locales
@@ -24,7 +27,7 @@ A Debian Wheezy system with only the basic packages installed and the following 
   ```sh
   echo -e "acpiphp\npci_hotplug" >> /etc/modules
   ```
-* Time dependent file system checking is disabled
+* Time-dependent file system checking is disabled
 
   ```
   tune2fs -i 0 /dev/vda1
@@ -34,6 +37,8 @@ A Debian Wheezy system with only the basic packages installed and the following 
   ```
   tune2fs -c 25 /dev/vda1
   ```
+* Did a full upgrade: `apt-get update && apt-get dist-upgrade`
+* Cleared the local apt reporistory: `apt-get clean`
 
 # Debian Desktop
 Debian Desktop is a Debian Wheezy system. The image is created by running a net-install and choosing only to install "Standard system utilities" and "Graphical desktop environment", with the following extra configurations:
@@ -42,6 +47,8 @@ Debian Desktop is a Debian Wheezy system. The image is created by running a net-
 * The following extra packages are installed:
   * The OpenSSH server:`apt-get install openssh-server`
   * The Network Time Protocol daemon:`apt-get install ntp`
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manage to manage all the interfaces
+* Used `ftp.cc.uor.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
 * Support for greek is added:
 
   ```
@@ -59,6 +66,8 @@ Debian Desktop is a Debian Wheezy system. The image is created by running a net-
   ```
   tune2fs -c 25 /dev/vda1
   ```
+* Did a full upgrade: `apt-get update && apt-get dist-upgrade`
+* Cleared the local apt reporistory: `apt-get clean`
 
 ## CentOS
 CentOS is a really basic (minimal) CentOS 7.0 system which was created using the netinstall CD. The following extra changes were made:
@@ -98,4 +107,40 @@ CentOS is a really basic (minimal) CentOS 7.0 system which was created using the
 * Changed the resolution to 1024x768
   * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
   * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+* Did a full update: `yum upgrade`
 * Cleaned the yum cache: `yum clean all`
+
+## Fedora
+The image is based on the Fedora 21 MATE Compiz spin. The following extra configurations where made:
+
+* A setarated `/boot` partition was added during the installation process
+* A unprivileged user with username `user` was added during the installation process
+* Installed the following services:
+  * ACPI Daemon: `yum install acpid`
+  * X2Go server: `yum install x2goserver`
+* Enabled ssh at startup: `chkconfig sshd on`
+* Disabled time-dependent file system checking:
+
+  ```
+  tune2fs -i 0 /dev/vda1
+  tune2fs -i 0 /dev/vda2
+  ```
+* Enabled count-dependent file system checking:
+
+  ```
+  tune2fs -c 25 /dev/vda1
+  tune2fs -c 25 /dev/vda2
+  ```
+* Changed resolution to 1024x768
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
+  * Appended `video=1024x7681` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+  * Created the file `/etc/X11/xord.conf.d/40-monitor.conf` with the following content:
+
+    ```
+    Section "Monitor"
+      Identifier "VGA-0"
+      Option "PreferredMode" "1024x768"
+    EndSection
+    ```
+* Did a full update: `yum upgrade`
+* Cleared the yum cache: `yum clean all`
