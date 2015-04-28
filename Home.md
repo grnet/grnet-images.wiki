@@ -5,6 +5,7 @@ Currently, the following OSes are offered by grnet:
 * [CentOS](https://github.com/grnet/grnet-images/wiki#centos)
 * [Fedora Desktop](https://github.com/grnet/grnet-images/wiki#fedora-desktop)
 * [Ubuntu Desktop](https://github.com/grnet/grnet-images/wiki#ubuntu-desktop)
+* [Ubuntu Server](https://github.com/grnet/grnet-images/wiki#ubuntu-server)
 
 ## Debian Base
 A Debian Wheezy system with only the basic packages installed and the following extra configuration, before running snf-image-creator:
@@ -195,3 +196,32 @@ Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configu
   sudo mv /usr/share/lightdm/lightdm.conf.d/50-ubuntu.conf /usr/share/lightdm/lightdm.conf.d/50-mate.conf
   sudo sed -i 's/ubuntu/mate/g' /usr/share/lighdm/lightdm.conf.d/50-mate.conf
   ```
+* Do a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
+* Cleared the local apt reporistory: `sudo apt-get clean`
+
+## Ubuntu Server
+Ubuntu Desktop is a default Ubuntu Server14.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
+
+* A user with username `user` and name `User` was added
+* Grub menu was unhidden by commenting out `GRUB_HIDDEN_TIMEOUT` and `GRUB_HIDDEN_TIMEOUT_QUIET` in `/etc/default/grub` and rerunning:
+
+  ```
+  sudo update-grub
+  ```
+* Changed resolution to 1024x768
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
+  * Appended `video=1024x7681` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+  
+* The following extra packages are installed:
+  * The ACPI Daemon:`sudo apt-get install acpid`
+  * The OpenSSH server:`sudo apt-get install openssh-server`
+  * The Network Time Protocol daemon:`sudo apt-get install ntp`
+  * The Network Manager: `sudo apt-get install network-manager --no-install-recommends`
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
+* Used `ftp.cc.uor.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
+* Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key be handled by acpid
+* Added greek locale by executing: `sudo locale-gen el_GR.UTF-8`
+* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
+* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
+* Do a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
+* Cleared the local apt reporistory: `sudo apt-get clean`
