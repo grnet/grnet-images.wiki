@@ -9,6 +9,7 @@ Currently, the following OSes are offered by grnet:
 * [Kubuntu](https://github.com/grnet/grnet-images/wiki#kubuntu)
 * [OpenSUSE Desktop](https://github.com/grnet/grnet-images/wiki#opensuse-desktop)
 * [Oracle Linux](https://github.com/grnet/grnet-images/wiki#oracle-linux)
+* [Windows 2008 R2](https://github.com/grnet/grnet-images/wiki#windows-2008-r2)
 
 ## Debian Base
 A Debian Wheezy system with only the basic packages installed and the following extra configuration, before running snf-image-creator:
@@ -328,3 +329,29 @@ This is a minimal Oracle Linux 7.1 system. The following things have been tweake
   * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
 * Did a full update: `yum upgrade`
 * Cleaned the yum cache: `yum clean all`
+
+## Windows 2008 R2
+Windows 2008R2 is a default Windows 2008R2 Datacenter installation with the following extra configurations performed before feeding the image to snf-image-creator:
+
+* All VirtIO drivers were added to the driver database by browsing to the VirtIO driver CD and doing: `pnputil -a *.inf`
+* "Do not show me this console at logon" for "Initial Configuration Tasks" was ticked
+* "Do not show me this console at logon" for "Server Manager" was ticked
+* Time and keyboard layout were set to greek
+* Remote Desktop was enabled: Control Panel->System->Remote Settings->Remote->Allow connections from computers running any version of Remote Desktop
+* Pings were enabled: `netsh advfirewall firewall add rule name="ICMP Allow incoming V4 echo request" protocol=icmpv4:8,any dir=in action=allow`
+* Automatic restart on system failures was disabled:
+  * Right-clicked on Computer and clicked Properties
+  * Clicked on "Advanced system settings"
+  * In the "Advanced" tab, in "Startup and Recovery" pressed "Settings"
+  * Unticked "Automatically Restart"
+* Disabled Shutdown Event Tracker:
+  * Opened the Local Group Policy Editor: `GPEDIT.MSC`
+  * Clicked: `Computer Configuration->Administrative Templates->System->Display Shutdown Event Tracker->Disabled`
+* Enabled Aero Theme:
+  * Enabled Desktop Experience Features: `Server Manager->Roles->Features->Add Features->Desktop Experience`
+  * Started Themes Service: `Server Manager->Configuration->Services->Themes`
+  * Enable Windows 7 theme: `Control Panel->Personalization->Aero Themes->Windows 7`
+* Installed mozilla firefox
+* Used the Real-Time Clock: `C:\Windows\system32>bcdedit /set {default} USEPLATFORMCLOCK on`
+* Fixed the virtual memory size to 512MB: `Control Panel->System and Security->System->Advanced system settings->Performace->Settings->Advanced->Virtual memory->Change...`
+* Do a full update
