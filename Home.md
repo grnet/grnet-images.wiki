@@ -11,6 +11,7 @@ Currently, the following OSes are offered by grnet:
 * [Oracle Linux](https://github.com/grnet/grnet-images/wiki#oracle-linux)
 * [Windows 2008 R2](https://github.com/grnet/grnet-images/wiki#windows-2008-r2)
 * [Windows 2012/2012 R2](https://github.com/grnet/grnet-images/wiki#windows-20122012-r2)
+* [FreeBSD](https://github.com/grnet/grnet-images/wiki#freebsd)
 
 ## Debian Base
 A Debian Wheezy system with only the basic packages installed and the following extra configuration, before running snf-image-creator:
@@ -380,3 +381,44 @@ Windows 2012 is a default Windows 2012 Datacenter installation with the followin
 * Used the Real-Time Clock: `C:\Windows\system32>bcdedit /set {default} USEPLATFORMCLOCK on`
 * Fixed the virtual memory size to 512MB: `Control Panel->System and Security->System->Advanced system settings->Performace->Settings->Advanced->Virtual memory->Change...`
 * Did a full update
+
+## FreeBSD
+FreeBSD is a minimal FreeBSD 10 system with the following extra configuration steps done:
+
+* Loaded the VirtIO drivers before booting:
+
+  ```sh
+  cat >> /boot/loader.conf <<EOF
+  virtio_load="YES" 
+  virtio_pci_load="YES" 
+  virtio_blk_load="YES" 
+  if_vtnet_load="YES" 
+  virtio_balloon_load="YES" 
+  EOF
+  ```
+* Changed block device names in `/etc/fstab` if needed: `sed -i.bak -Ee 's|/dev/ada?|/dev/vtbd|' /etc/fstab`
+* Enabled ssh, ntpd and greek keyboard:
+
+  ```sh
+  cat >> /etc/rc.conf <<EOF
+  ssh_enable="YES"
+  ntpd_enable="YES"
+  keymap="el.iso07.kbd"
+  EOF
+  ```
+* Added greek support in csh:
+
+  ```sh
+  cat >> /etc/csh.cshrc <<EOF
+  setenv LANG "C" 
+  setenv LC_CTYPE "el_GR.UTF-8" 
+  setenv LC_COLLATE "el_GR.UTF-8" 
+  unsetenv LC_ALL LC_MESSAGES LC_MONETARY LC_NUMERIC LC_TIME
+  EOF
+  ```
+* Performed a full update:
+
+  ```sh
+  freebsd-update fetch
+  freebsd-update install
+  ```
