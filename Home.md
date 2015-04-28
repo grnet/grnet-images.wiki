@@ -7,6 +7,7 @@ Currently, the following OSes are offered by grnet:
 * [Ubuntu Desktop](https://github.com/grnet/grnet-images/wiki#ubuntu-desktop)
 * [Ubuntu Server](https://github.com/grnet/grnet-images/wiki#ubuntu-server)
 * [Kubuntu](https://github.com/grnet/grnet-images/wiki#kubuntu)
+* [OpenSUSE Desktop](https://github.com/grnet/grnet-images/wiki#opensuse-desktop)
 
 ## Debian Base
 A Debian Wheezy system with only the basic packages installed and the following extra configuration, before running snf-image-creator:
@@ -268,3 +269,34 @@ Ubuntu Desktop is a default Kubuntu 14.04 LTS system. The following extra config
 * Disabled guest session in lighdm: `sudo sh -c 'printf "[SeatDefaults]\nallow-guest=false\n" >/usr/share/lightdm/lightdm.conf.d/50-no-guest.conf'`
 * Do a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
 * Cleared the local apt reporistory: `sudo apt-get clean`
+## OpenSUSE Desktop
+This is a OpenSUSE 13.2 image with the following extra configurations:
+* An unprivileged user with username `user` and name `User` was added during the installation process.
+* Installed and configured acpid:
+  * Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf`
+  * Run: `zypper install acpid`
+* Configure ssh:
+  * Install yast2-sshd by running: `zypper in yast2-sshd`
+  * Start yast
+* Changed resolution to 1024x768
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
+  * Appended `video=1024x7681` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+  * Created the file `/etc/X11/xord.conf.d/40-monitor.conf` with the following content:
+
+    ```
+    Section "Monitor"
+      Identifier "VGA-0"
+      Option "PreferredMode" "1024x768"
+    EndSection
+    ```
+* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
+* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
+* Configure ntp from yast2
+* Install x2goserver:
+  * Add the x2go repository: `zypper ar -f obs://X11:RemoteDesktop:x2go/openSUSE_13.2 x2go`
+  * Run: `zypper in x2goserver`
+* Installed GRUB in the MBR (it was on the first partition) from yast: yast->System->BootLoader
+* Enabled the Network Manager: http://doc.opensuse.org/documentation/html/openSUSE_113/opensuse-startup/cha.nm.html#sec.nm.activate
+* Open ssh, dhcp and dhcpv6 ports in the firewall
+* Do a full upgrade: `zypper update`
+* Clean the local caches: `zypper clean`
