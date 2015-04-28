@@ -10,6 +10,7 @@ Currently, the following OSes are offered by grnet:
 * [OpenSUSE Desktop](https://github.com/grnet/grnet-images/wiki#opensuse-desktop)
 * [Oracle Linux](https://github.com/grnet/grnet-images/wiki#oracle-linux)
 * [Windows 2008 R2](https://github.com/grnet/grnet-images/wiki#windows-2008-r2)
+* [Windows 2012/2012 R2](https://github.com/grnet/grnet-images/wiki#windows-20122012-r2)
 
 ## Debian Base
 A Debian Wheezy system with only the basic packages installed and the following extra configuration, before running snf-image-creator:
