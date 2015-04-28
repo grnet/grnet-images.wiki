@@ -269,6 +269,7 @@ Ubuntu Desktop is a default Kubuntu 14.04 LTS system. The following extra config
 * Disabled guest session in lighdm: `sudo sh -c 'printf "[SeatDefaults]\nallow-guest=false\n" >/usr/share/lightdm/lightdm.conf.d/50-no-guest.conf'`
 * Do a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
 * Cleared the local apt reporistory: `sudo apt-get clean`
+
 ## OpenSUSE Desktop
 This is a OpenSUSE 13.2 image with the following extra configurations:
 * An unprivileged user with username `user` and name `User` was added during the installation process.
