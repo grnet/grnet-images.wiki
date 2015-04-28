@@ -337,7 +337,7 @@ Windows 2008R2 is a default Windows 2008R2 Datacenter installation with the foll
 * "Do not show me this console at logon" for "Initial Configuration Tasks" was ticked
 * "Do not show me this console at logon" for "Server Manager" was ticked
 * Time and keyboard layout were set to greek
-* Remote Desktop was enabled: Control Panel->System->Remote Settings->Remote->Allow connections from computers running any version of Remote Desktop
+* Remote Desktop was enabled: `Control Panel->System->Remote Settings->Remote->Allow connections from computers running any version of Remote Desktop`
 * Pings were enabled: `netsh advfirewall firewall add rule name="ICMP Allow incoming V4 echo request" protocol=icmpv4:8,any dir=in action=allow`
 * Automatic restart on system failures was disabled:
   * Right-clicked on Computer and clicked Properties
