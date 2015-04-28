@@ -8,6 +8,7 @@ Currently, the following OSes are offered by grnet:
 * [Ubuntu Server](https://github.com/grnet/grnet-images/wiki#ubuntu-server)
 * [Kubuntu](https://github.com/grnet/grnet-images/wiki#kubuntu)
 * [OpenSUSE Desktop](https://github.com/grnet/grnet-images/wiki#opensuse-desktop)
+* [Oracle Linux](https://github.com/grnet/grnet-images/wiki#oracle-linux)
 
 ## Debian Base
 A Debian Wheezy system with only the basic packages installed and the following extra configuration, before running snf-image-creator:
@@ -94,20 +95,12 @@ CentOS is a really basic (minimal) CentOS 7.0 system which was created using the
 * The Network Time Protocol deamon was enabled to run at boot
 
   ```
-  yum install ntp
+  service ntpd start
   chkconfig ntpd on
   ```
 * Removed the HWADDR line from /etc/sysconfig/network-scripts/ifcfg-eth0
-* Time dependent file system checking is disabled
-
-  ```
-  tune2fs -i 0 /dev/vda1
-  ```
-* Count-dependent file system checking is enabled
-
-  ```
-  tune2fs -c 25 /dev/vda1
-  ```
+* Time dependent file system checking is disabled: `tune2fs -i 0 /dev/vda1`
+* Count-dependent file system checking is enabled: `tune2fs -c 25 /dev/vda1`
 * Unhidden the GRUB menu
 * Changed the resolution to 1024x768
   * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
@@ -198,7 +191,7 @@ Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configu
   sudo mv /usr/share/lightdm/lightdm.conf.d/50-ubuntu.conf /usr/share/lightdm/lightdm.conf.d/50-mate.conf
   sudo sed -i 's/ubuntu/mate/g' /usr/share/lighdm/lightdm.conf.d/50-mate.conf
   ```
-* Do a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
+* Performed a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
 * Cleared the local apt reporistory: `sudo apt-get clean`
 
 ## Ubuntu Server
@@ -225,7 +218,7 @@ Ubuntu Desktop is a default Ubuntu Server14.04 LTS system. The following extra c
 * Added greek locale by executing: `sudo locale-gen el_GR.UTF-8`
 * Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
 * Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
-* Do a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
+* Performed a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
 * Cleared the local apt reporistory: `sudo apt-get clean`
 
 ## Kubuntu
@@ -267,7 +260,7 @@ Ubuntu Desktop is a default Kubuntu 14.04 LTS system. The following extra config
 * Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
 * Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
 * Disabled guest session in lighdm: `sudo sh -c 'printf "[SeatDefaults]\nallow-guest=false\n" >/usr/share/lightdm/lightdm.conf.d/50-no-guest.conf'`
-* Do a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
+* Performed a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
 * Cleared the local apt reporistory: `sudo apt-get clean`
 
 ## OpenSUSE Desktop
@@ -292,12 +285,46 @@ This is a OpenSUSE 13.2 image with the following extra configurations:
     ```
 * Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
 * Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
-* Configure ntp from yast2
-* Install x2goserver:
-  * Add the x2go repository: `zypper ar -f obs://X11:RemoteDesktop:x2go/openSUSE_13.2 x2go`
-  * Run: `zypper in x2goserver`
+* Configured ntp from yast2
+* Installed x2goserver:
+  * Added the x2go repository: `zypper ar -f obs://X11:RemoteDesktop:x2go/openSUSE_13.2 x2go`
+  * Runned: `zypper in x2goserver`
 * Installed GRUB in the MBR (it was on the first partition) from yast: yast->System->BootLoader
 * Enabled the Network Manager: http://doc.opensuse.org/documentation/html/openSUSE_113/opensuse-startup/cha.nm.html#sec.nm.activate
-* Open ssh, dhcp and dhcpv6 ports in the firewall
-* Do a full upgrade: `zypper update`
-* Clean the local caches: `zypper clean`
+* Opened ssh, dhcp and dhcpv6 ports in the firewall
+* Performed a full upgrade: `zypper update`
+* Cleaned the local caches: `zypper clean`
+
+## Oracle Linux
+This is a minimal Oracle Linux 7.1 system. The following things have been tweaked before feeding the image to snf-image-creator:
+
+* Oracle's Unbreakable Enterprise Kernel has been installed
+* The following services were installed:
+  * The ACPI Daemon: `yum install acpid`
+  * The Network Time Protocol daemon: `yum install ntp`
+  * The Network Manager: `yum install NetworkManager`
+
+* The ACPI Daemon was enabled to run at boot
+  * `HandlePowerKey=ignore` was put in `/etc/systemd/lognind.conf`
+  * The following were executed:
+
+    ```
+    service acpid start
+    chkconfig acpid on
+    ```
+
+* The Network Time Protocol deamon was enabled to run at boot
+
+  ```
+  service ntp start
+  chkconfig ntpd on
+  ```
+* Removed the HWADDR line from /etc/sysconfig/network-scripts/ifcfg-eth0
+* Time dependent file system checking is disabled: `tune2fs -i 0 /dev/vda1`
+* Count-dependent file system checking is enabled: `tune2fs -c 25 /dev/vda1`
+* Unhidden the GRUB menu
+* Changed the resolution to 1024x768
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+* Did a full update: `yum upgrade`
+* Cleaned the yum cache: `yum clean all`
