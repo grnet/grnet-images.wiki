@@ -354,4 +354,28 @@ Windows 2008R2 is a default Windows 2008R2 Datacenter installation with the foll
 * Installed mozilla firefox
 * Used the Real-Time Clock: `C:\Windows\system32>bcdedit /set {default} USEPLATFORMCLOCK on`
 * Fixed the virtual memory size to 512MB: `Control Panel->System and Security->System->Advanced system settings->Performace->Settings->Advanced->Virtual memory->Change...`
-* Do a full update
+* Did a full update
+
+## Windows 2012/2012 R2
+Windows 2012 is a default Windows 2012 Datacenter installation with the following extra configurations performed before feeding the image to snf-image-creator:
+* All VirtIO drivers were added to the driver database by browsing to the VirtIO driver CD and doing: `pnputil -a *.inf`
+* Time and keyboard layout were set to greek
+* Remote Desktop was enabled: `Control Panel->System->Remote Settings->Remote->Allow connections from computers running any version of Remote Desktop`
+* Remote Management was disabled:
+  * `Server Manager->Local Server->Remote management->Disabled`
+  * `Control Panel->Windows Firewall->Allow an app or feature through Windows Firewall`
+  * Unticked: Windows Remote Management
+* Pings were enabled: `netsh advfirewall firewall add rule name="ICMP Allow incoming V4 echo request" protocol=icmpv4:8,any dir=in action=allow`
+* Automatic restart on system failures was disabled:
+  * Right-clicked on Computer and clicked Properties
+  * Clicked on "Advanced system settings"
+  * In the "Advanced" tab, in "Startup and Recovery" pressed "Settings"
+  * Unticked "Automatically Restart"
+* Disabled Shutdown Event Tracker:
+  * Opened the Local Group Policy Editor: `GPEDIT.MSC`
+  * Clicked: `Computer Configuration->Administrative Templates->System->Display Shutdown Event Tracker->Disabled`
+* Enabled Desktop Experience: `dism /online /enable-feature /all /featurename:DesktopExperience`
+* Installed mozilla firefox
+* Used the Real-Time Clock: `C:\Windows\system32>bcdedit /set {default} USEPLATFORMCLOCK on`
+* Fixed the virtual memory size to 512MB: `Control Panel->System and Security->System->Advanced system settings->Performace->Settings->Advanced->Virtual memory->Change...`
+* Did a full update
