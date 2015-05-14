@@ -22,7 +22,7 @@ A Debian Wheezy system with only the basic packages installed and the following 
   * The Network Time Protocol daemon:`apt-get install ntp`
   * The Network Manager:`apt-get install network-manager --no-install-recommends`
 * Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
-* Used `ftp.cc.uor.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
+* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
 * Added support for greek:
 
   ```
@@ -57,7 +57,7 @@ Debian Desktop is a Debian Wheezy system. The image is created by running a net-
   * The Network Time Protocol daemon:`apt-get install ntp`
   * X2Go server: `apt-get install x2goserver`
 * Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
-* Used `ftp.cc.uor.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
+* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
 * Support for greek is added:
 
   ```
@@ -171,7 +171,7 @@ Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configu
   * The OpenSSH server:`sudo apt-get install openssh-server`
   * The Network Time Protocol daemon:`sudo apt-get install ntp`
 * Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
-* Used `ftp.cc.uor.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
+* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
 * Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key be handled by acpid
 * Installed x2goserver:
 
@@ -249,7 +249,7 @@ Ubuntu Desktop is a default Kubuntu 14.04 LTS system. The following extra config
   * The OpenSSH server:`sudo apt-get install openssh-server`
   * The Network Time Protocol daemon:`sudo apt-get install ntp`
 * Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
-* Used `ftp.cc.uor.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
+* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
 * Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key be handled by acpid
 * Installed x2goserver:
 
