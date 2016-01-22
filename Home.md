@@ -143,8 +143,8 @@ The image is based on the Fedora 23 MATE Compiz spin. The following extra config
       Option "PreferredMode" "1024x768"
     EndSection
     ```
-* Did a full update: `yum upgrade`
-* Cleared the yum cache: `yum clean all`
+* Did a full update: `dnf upgrade`
+* Cleared the yum cache: `dnf clean all`
 
 ## Ubuntu Desktop
 Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
