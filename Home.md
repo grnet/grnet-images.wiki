@@ -133,8 +133,8 @@ The image is based on the Fedora 21 MATE Compiz spin. The following extra config
   tune2fs -c 25 /dev/vda2
   ```
 * Changed resolution to 1024x768
-  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
-  * Appended `video=1024x7681` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub` (not needed any more)
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
   * Created the file `/etc/X11/xord.conf.d/40-monitor.conf` with the following content:
 
     ```
