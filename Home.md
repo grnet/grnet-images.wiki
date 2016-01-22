@@ -117,8 +117,11 @@ The image is based on the Fedora 23 MATE Compiz spin. The following extra config
 * A setarated `/boot` partition was added during the installation process
 * A unprivileged user with username `user` was added during the installation process
 * Installed the following services:
-  * ACPI Daemon: `yum install acpid`
   * X2Go server: `yum install x2goserver`
+* The ACPI Daemon was enabled to run at boot
+  * `HandlePowerKey=ignore` was put in `/etc/systemd/logind.conf`
+  * `yum install acpid`
+  * `systemctl enable acpid`
 * Enabled ssh at startup: `chkconfig sshd on`
 * Disabled time-dependent file system checking:
 
@@ -308,7 +311,7 @@ This is a minimal Oracle Linux 7.1 system. The following things have been tweake
   * The Network Manager: `yum install NetworkManager`
 
 * The ACPI Daemon was enabled to run at boot
-  * `HandlePowerKey=ignore` was put in `/etc/systemd/lognind.conf`
+  * `HandlePowerKey=ignore` was put in `/etc/systemd/logind.conf`
   * The following were executed:
 
     ```
