@@ -122,7 +122,7 @@ The image is based on the Fedora 23 MATE Compiz spin. The following extra config
   * `HandlePowerKey=ignore` was put in `/etc/systemd/logind.conf`
   * `yum install acpid`
   * `systemctl enable acpid`
-* Enabled ssh at startup: `chkconfig sshd on`
+* Enabled ssh at startup: `systemctl enable sshd.service`
 * Disabled time-dependent file system checking:
 
   ```
