@@ -112,7 +112,7 @@ CentOS is a really basic (minimal) CentOS 7.0 system which was created using the
 * Cleaned the yum cache: `yum clean all`
 
 ## Fedora Desktop
-The image is based on the Fedora 21 MATE Compiz spin. The following extra configurations where made before running snf-image-creator:
+The image is based on the Fedora 23 MATE Compiz spin. The following extra configurations where made before running snf-image-creator:
 
 * A setarated `/boot` partition was added during the installation process
 * A unprivileged user with username `user` was added during the installation process
