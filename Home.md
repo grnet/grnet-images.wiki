@@ -409,6 +409,13 @@ FreeBSD is a minimal FreeBSD 10 system with the following extra configuration st
   keymap="el.iso07.kbd"
   EOF
   ```
+
+* Permit root login in ssh:
+  
+  ```sh
+  echo "PermintRootLogin yes" >> /etc/ssh/sshd_config
+  ```
+
 * Added greek support in csh:
 
   ```sh
