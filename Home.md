@@ -14,7 +14,7 @@ Currently, the following OSes are offered by grnet:
 * [FreeBSD](https://github.com/grnet/grnet-images/wiki#freebsd)
 
 ## Debian Base
-A Debian Wheezy system with only the basic packages installed and the following extra configuration, before running snf-image-creator:
+A Debian Jessie system with only the basic packages installed and the following extra configuration, before running snf-image-creator:
 
 * The following extra services are installed:
   * The ACPI Daemon:`apt-get install acpid`
@@ -22,7 +22,7 @@ A Debian Wheezy system with only the basic packages installed and the following 
   * The Network Time Protocol daemon:`apt-get install ntp`
   * The Network Manager:`apt-get install network-manager --no-install-recommends`
 * Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
-* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
+* Used `http://httpredir.debian.org/debian` Debian mirror in `/etc/apt/sources.list`
 * Added support for greek:
 
   ```
