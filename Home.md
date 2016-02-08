@@ -12,6 +12,7 @@ Currently, the following OSes are offered by grnet:
 * [Windows 2008 R2](https://github.com/grnet/grnet-images/wiki#windows-2008-r2)
 * [Windows 2012/2012 R2](https://github.com/grnet/grnet-images/wiki#windows-20122012-r2)
 * [FreeBSD](https://github.com/grnet/grnet-images/wiki#freebsd)
+* [CoreOS](https://github.com/grnet/grnet-images/wiki#coreos)
 
 ## Debian Base
 A Debian Jessie system with only the basic packages installed and the following extra configuration, before running snf-image-creator:
@@ -432,3 +433,24 @@ FreeBSD is a minimal FreeBSD 10 system with the following extra configuration st
   freebsd-update fetch
   freebsd-update install
   ```
+## CoreOS
+CoreOS is a default CoreOS stable qcow2 image after having converted it to raw and having shrunk the root filesystem like this:
+```sh
+#Download the image
+wget http://stable.release.core-os.net/amd64-usr/current/coreos_production_qemu_image.img.bz2
+bunzip2 coreos_production_qemu_image.img.bz2
+#Convert it to raw
+qemu-nbd -c /dev/nbd0 coreos_production_qemu_image.img
+dd if=/dev/nbd0 of=coreos-<version>-1-x86_64.diskdump
+qemu-nbd -d /dev/nbd0
+#Shrink the file system
+kpartx -a /srv/okeanos/coreos-<version>-1-x86_64.diskdump
+resize2fs -M /dev/mapper/loop0p9
+kpartx -d /srv/okeanos/coreos-<version>-1-x86_64.diskdump
+#Shrink the partition
+cgpt -i 9 -s <new_root_size>  /srv/okeanos/coreos-<version>-1-x86_64.diskdump
+#Shrink the image
+truncate -s (<last_root_sector>+1+4096)*512 /srv/okeanos/coreos-<version>-1-x86_64.diskdump
+# Fix GPT table
+gdisk -l /srv/okeanos/coreos-<version>-1-x86_64.diskdump
+```
