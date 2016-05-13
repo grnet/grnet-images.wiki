@@ -220,7 +220,7 @@ Ubuntu Desktop is a default Ubuntu Server14.04 LTS system. The following extra c
   * The Network Time Protocol daemon:`sudo apt-get install ntp`
   * The Network Manager: `sudo apt-get install network-manager --no-install-recommends`
 * Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
-* Used `ftp.cc.uor.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
+* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
 * Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key be handled by acpid
 * Added greek locale by executing: `sudo locale-gen el_GR.UTF-8`
 * Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
