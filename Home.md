@@ -151,6 +151,51 @@ The image is based on the Fedora 23 MATE Compiz spin. The following extra config
 * Did a full update: `dnf upgrade`
 * Cleared the yum cache: `dnf clean all`
 
+## Ubuntu Desktop
+Ubuntu Desktop is a default Ubuntu MATE 16.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
+
+* A user with username `user` and name `User` was added
+* Predictable Network Interface Names were disabled by appending `net.ifnames=0 biosdevname=0` to `GRUB_CMDLINE_LINUX` in `/etc/default/grub` and rerunning:
+  ```
+  sudo update-grub
+  ```
+* Grub menu was unhidden by commenting out `GRUB_HIDDEN_TIMEOUT` and `GRUB_HIDDEN_TIMEOUT_QUIET` in `/etc/default/grub` and rerunning:
+
+  ```
+  sudo update-grub
+  ```
+* Changed resolution to 1024x768
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+  * Created the file `/etc/X11/xorg.conf.d/40-monitor.conf` with the following content:
+
+    ```
+    Section "Monitor"
+      Identifier "VGA-0"
+      Option "PreferredMode" "1024x768"
+    EndSection
+    ```
+* The following extra packages are installed:
+  * The ACPI Daemon:`sudo apt-get install acpid`
+  * The OpenSSH server:`sudo apt-get install openssh-server`
+  * The Network Time Protocol daemon:`sudo apt-get install ntp`
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
+* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
+* Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key be handled by acpid
+* Installed x2goserver:
+
+  ```
+  sudo add-apt-repository ppa:x2go/stable
+  sudo apt-get update
+  sudo apt-get install x2goserver*
+  ```
+* Added greek locale by executing: `sudo locale-gen el_GR.UTF-8`
+* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
+* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
+* Disabled guest session in lighdm: `sudo sh -c 'printf "[SeatDefaults]\nallow-guest=false\n" >/usr/share/lightdm/lightdm.conf.d/50-no-guest.conf'`
+* Performed a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
+* Cleared the local apt reporistory: `sudo apt-get clean`
+
 ## Ubuntu Desktop (old)
 Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
 
