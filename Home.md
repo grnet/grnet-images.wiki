@@ -161,7 +161,7 @@ Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configu
   ```
 * Changed resolution to 1024x768
   * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
-  * Appended `video=1024x7681` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
   * Created the file `/etc/X11/xord.conf.d/40-monitor.conf` with the following content:
 
     ```
@@ -244,7 +244,7 @@ Ubuntu Desktop is a default Kubuntu 14.04 LTS system. The following extra config
   ```
 * Changed resolution to 1024x768
   * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
-  * Appended `video=1024x7681` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
   * Created the file `/etc/X11/xord.conf.d/40-monitor.conf` with the following content:
 
     ```
@@ -286,7 +286,7 @@ This is a OpenSUSE 13.2 image with the following extra configurations:
   * Start yast
 * Changed resolution to 1024x768
   * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
-  * Appended `video=1024x7681` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
   * Created the file `/etc/X11/xord.conf.d/40-monitor.conf` with the following content:
 
     ```
