@@ -205,6 +205,11 @@ Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configu
 Ubuntu Desktop is a default Ubuntu Server14.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
 
 * A user with username `user` and name `User` was added
+* Predictable Network Interface Names were disabled by appending `net.ifnames=0 biosdevname=0` to `GRUB_CMDLINE_LINUX` in `/etc/default/grub` and rerunning:
+  ```
+  sudo update-grub
+  ```
+
 * Grub menu was unhidden by commenting out `GRUB_HIDDEN_TIMEOUT` and `GRUB_HIDDEN_TIMEOUT_QUIET` in `/etc/default/grub` and rerunning:
 
   ```
@@ -212,7 +217,7 @@ Ubuntu Desktop is a default Ubuntu Server14.04 LTS system. The following extra c
   ```
 * Changed resolution to 1024x768
   * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
-  * Appended `video=1024x7681` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
   
 * The following extra packages are installed:
   * The ACPI Daemon:`sudo apt-get install acpid`
