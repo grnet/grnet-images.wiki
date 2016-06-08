@@ -4,7 +4,8 @@ Currently, the following OSes are offered by grnet:
 * [Debian Desktop](https://github.com/grnet/grnet-images/wiki#debian-desktop)
 * [CentOS](https://github.com/grnet/grnet-images/wiki#centos)
 * [Fedora Desktop](https://github.com/grnet/grnet-images/wiki#fedora-desktop)
-* [Ubuntu Desktop](https://github.com/grnet/grnet-images/wiki#ubuntu-desktop)
+* [Ubuntu Desktop](https://github.com/grnet/grnet-images/wiki#ubuntu-desktop-old)
+* [Ubuntu Desktop (old)](https://github.com/grnet/grnet-images/wiki#ubuntu-desktop-old)
 * [Ubuntu Server](https://github.com/grnet/grnet-images/wiki#ubuntu-server)
 * [Kubuntu](https://github.com/grnet/grnet-images/wiki#kubuntu)
 * [OpenSUSE Desktop](https://github.com/grnet/grnet-images/wiki#opensuse-desktop)
@@ -150,7 +151,7 @@ The image is based on the Fedora 23 MATE Compiz spin. The following extra config
 * Did a full update: `dnf upgrade`
 * Cleared the yum cache: `dnf clean all`
 
-## Ubuntu Desktop
+## Ubuntu Desktop (old)
 Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
 
 * A user with username `user` and name `User` was added
