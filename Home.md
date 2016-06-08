@@ -202,7 +202,7 @@ Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configu
 * Cleared the local apt reporistory: `sudo apt-get clean`
 
 ## Ubuntu Server
-Ubuntu Desktop is a default Ubuntu Server14.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
+Ubuntu Desktop is a default Ubuntu Server16.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
 
 * A user with username `user` and name `User` was added
 * Predictable Network Interface Names were disabled by appending `net.ifnames=0 biosdevname=0` to `GRUB_CMDLINE_LINUX` in `/etc/default/grub` and rerunning:
