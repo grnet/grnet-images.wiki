@@ -4,7 +4,7 @@ Currently, the following OSes are offered by grnet:
 * [Debian Desktop](https://github.com/grnet/grnet-images/wiki#debian-desktop)
 * [CentOS](https://github.com/grnet/grnet-images/wiki#centos)
 * [Fedora Desktop](https://github.com/grnet/grnet-images/wiki#fedora-desktop)
-* [Ubuntu Desktop](https://github.com/grnet/grnet-images/wiki#ubuntu-desktop-old)
+* [Ubuntu Desktop](https://github.com/grnet/grnet-images/wiki#ubuntu-desktop)
 * [Ubuntu Desktop (old)](https://github.com/grnet/grnet-images/wiki#ubuntu-desktop-old)
 * [Ubuntu Server](https://github.com/grnet/grnet-images/wiki#ubuntu-server)
 * [Kubuntu](https://github.com/grnet/grnet-images/wiki#kubuntu)
