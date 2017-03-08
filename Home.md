@@ -394,7 +394,7 @@ This is a minimal Oracle Linux 7.1 system. The following things have been tweake
 ## Windows 2008 R2
 Windows 2008R2 is a default Windows 2008R2 Datacenter installation with the following extra configurations performed before feeding the image to snf-image-creator:
 
-* All VirtIO drivers were added to the driver database by browsing to the VirtIO driver CD and doing: `pnputil -a *.inf`
+* All VirtIO drivers were added to the driver database by browsing to the VirtIO driver CD and doing: `pnputil -a *.inf` (maybe installing spice guest tools is enough. It seems to contain the needed drivers).
 * "Do not show me this console at logon" for "Initial Configuration Tasks" was ticked
 * "Do not show me this console at logon" for "Server Manager" was ticked
 * Time and keyboard layout were set to greek
@@ -419,7 +419,7 @@ Windows 2008R2 is a default Windows 2008R2 Datacenter installation with the foll
 
 ## Windows 2012/2012 R2
 Windows 2012 is a default Windows 2012 Datacenter installation with the following extra configurations performed before feeding the image to snf-image-creator:
-* All VirtIO drivers were added to the driver database by browsing to the VirtIO driver CD and doing: `pnputil -a *.inf`
+* All VirtIO drivers were added to the driver database by browsing to the VirtIO driver CD and doing: `pnputil -a *.inf` (maybe installing spice guest tools is enough. It seems to contain the needed drivers).
 * Time and keyboard layout were set to greek
 * Remote Desktop was enabled: `Control Panel->System->Remote Settings->Remote->Allow connections from computers running any version of Remote Desktop`
 * Remote Management was disabled:
