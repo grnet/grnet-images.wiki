@@ -9,6 +9,7 @@ Currently, the following OSes are offered by grnet:
 * [Ubuntu Server](https://github.com/grnet/grnet-images/wiki#ubuntu-server)
 * [Kubuntu](https://github.com/grnet/grnet-images/wiki#kubuntu)
 * [OpenSUSE Desktop](https://github.com/grnet/grnet-images/wiki#opensuse-desktop)
+* [OpenSUSE Server](https://github.com/grnet/grnet-images/wiki#opensuse-server)
 * [Oracle Linux](https://github.com/grnet/grnet-images/wiki#oracle-linux)
 * [Windows 2008 R2](https://github.com/grnet/grnet-images/wiki#windows-2008-r2)
 * [Windows 2012/2012 R2](https://github.com/grnet/grnet-images/wiki#windows-20122012-r2)
@@ -356,6 +357,30 @@ This is a OpenSUSE 13.2 image with the following extra configurations:
 * Opened ssh, dhcp and dhcpv6 ports in the firewall
 * Performed a full upgrade: `zypper update`
 * Cleaned the local caches: `zypper clean`
+
+## OpenSUSE Server
+This is a OpenSUSE Leap 42.2 image with the following extra configurations:
+* During the installation process:
+  * The EXT4 filesystem was used instead of Btrfs.
+  * GRUB2 was installed in the MBR.
+  * The timezone was set to Europe/Greece.
+  * An unprivileged user with username `user` and name `User` was added.
+  * Firewall and SSH services were enabled and the SSH port was opened.
+* Installed and configured acpi:
+  * Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf`.
+  * Run `zypper install acpi`.
+* Changed GRUB resolution to 1024x768:
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`.
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of
+    `/etc/default/grub`.
+* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
+* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
+* Configured the NTP service from yast2 (`yast2` -> `Network Services` -> `NTP
+  Configuration`).
+* Enabled the Network Manager from yast2 (`yast2` -> `System` -> `Services
+  Manager` -> `Network Manager`).
+* Performed a full upgrade: `zypper update`.
+* Cleaned the local caches: `zypper clean`.
 
 ## Oracle Linux
 This is a minimal Oracle Linux 7.1 system. The following things have been tweaked before feeding the image to snf-image-creator:
