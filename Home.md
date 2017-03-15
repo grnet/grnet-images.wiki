@@ -1,4 +1,5 @@
 # Predefined Images
+
 Currently, the following OSes are offered by grnet:
 * [Debian Base](https://github.com/grnet/grnet-images/wiki#debian-base)
 * [Debian Desktop](https://github.com/grnet/grnet-images/wiki#debian-desktop)
@@ -17,159 +18,151 @@ Currently, the following OSes are offered by grnet:
 * [CoreOS](https://github.com/grnet/grnet-images/wiki#coreos)
 
 ## Debian Base
-A Debian Jessie system with only the basic packages installed and the following extra configuration, before running snf-image-creator:
+
+A Debian Jessie system with only the basic packages installed and the following
+extra configuration, before running snf-image-creator:
 
 * The following extra services are installed:
-  * The ACPI Daemon:`apt-get install acpid`
-  * The OpenSSH server:`apt-get install openssh-server`
-  * The Network Time Protocol daemon:`apt-get install ntp`
-  * The Network Manager:`apt-get install network-manager --no-install-recommends`
-* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
-* Used `http://httpredir.debian.org/debian` Debian mirror in `/etc/apt/sources.list`
-* Added support for greek:
-
+  * The ACPI Daemon: `apt-get install acpid`
+  * The OpenSSH server: `apt-get install openssh-server`
+  * The Network Time Protocol daemon: `apt-get install ntp`
+  * The Network Manager: `apt-get install network-manager --no-install-recommends`
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the
+  Network Manager to manage all the interfaces.
+* Used `http://httpredir.debian.org/debian` Debian mirror in
+  `/etc/apt/sources.list`.
+* Added support for Greek:
   ```
   dpkg-reconfigure locales
   dpkg-reconfigure console-setfdsup
   dpkg-reconfigure keyboard-configuration
   ```
-* PCI Hotplug is enabled (no longer needed)
-
+* PCI Hotplug is enabled (no longer needed):
   ```sh
   echo -e "acpiphp\npci_hotplug" >> /etc/modules
   ```
-* Time-dependent file system checking is disabled
-
-  ```
-  tune2fs -i 0 /dev/vda1
-  ```
-* Count-dependent file system checking is enabled
-
-  ```
-  tune2fs -c 25 /dev/vda1
-  ```
-* Did a full upgrade: `apt-get update && apt-get dist-upgrade`
-* Cleared the local apt reporistory: `apt-get clean`
+* Time-dependent file system checking was disabled: `tune2fs -i 0 /dev/vda1`.
+* Count-dependent file system checking was enabled: `tune2fs -c 25 /dev/vda1`.
+* Did a full upgrade: `apt-get update && apt-get dist-upgrade`.
+* Cleared the local apt reporistory: `apt-get clean`.
 
 # Debian Desktop
-Debian Desktop is a Debian Wheezy system. The image is created by running a net-install and choosing only to install "Standard system utilities" and "Graphical desktop environment", with the following extra configurations before running snf-image-creator:
 
-* A user with name `User` and username `user` is created
+Debian Desktop is a Debian Wheezy system. The image is created by using a
+netinst CD and choosing only to install "Standard system utilities" and
+"Graphical desktop environment", with the following extra configurations before
+running snf-image-creator:
+
+* A user with name `User` and username `user` is created.
 * The following extra packages are installed:
-  * The OpenSSH server:`apt-get install openssh-server`
-  * The Network Time Protocol daemon:`apt-get install ntp`
+  * The OpenSSH server: `apt-get install openssh-server`
+  * The Network Time Protocol daemon: `apt-get install ntp`
   * X2Go server: `apt-get install x2goserver`
-* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
-* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
-* Support for greek is added:
-
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the
+  Network Manager to manage all the interfaces.
+* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports
+  IPv6.
+* Support for Greek was added:
   ```
   dpkg-reconfigure locales
   dpkg-reconfigure console-setfdsup
   dpkg-reconfigure keyboard-configuration
   ```
-* Time dependent file system checking is disabled
-
-  ```
-  tune2fs -i 0 /dev/vda1
-  ```
-* Count-dependent file system checking is enabled
-
-  ```
-  tune2fs -c 25 /dev/vda1
-  ```
-* Did a full upgrade: `apt-get update && apt-get dist-upgrade`
-* Cleared the local apt reporistory: `apt-get clean`
+* Time dependent file system checking was disabled: `tune2fs -i 0 /dev/vda1`.
+* Count-dependent file system checking was enabled: `tune2fs -c 25 /dev/vda1`.
+* Did a full upgrade: `apt-get update && apt-get dist-upgrade`.
+* Cleared the local apt reporistory: `apt-get clean`.
 
 ## CentOS
-CentOS is a really basic (minimal) CentOS 7.0 system which was created using the netinstall CD. The following extra changes were made before running snf-image-creator:
+
+CentOS is a really basic (minimal) CentOS 7.0 system which was created using the
+netinst CD. The following extra changes were made before running
+snf-image-creator:
 
 * The following services were installed:
   * The ACPI Daemon: `yum install acpid`
   * The Network Time Protocol daemon: `yum install ntp`
   * The Network Manager: `yum install NetworkManager`
-
-* The ACPI Daemon was enabled to run at boot
+* The ACPI Daemon was enabled to run at boot:
   * `HandlePowerKey=ignore` was put in `/etc/systemd/lognind.conf`
   * The following were executed:
-
     ```
     service acpid start
     chkconfig acpid on
     ```
-
-* The Network Time Protocol deamon was enabled to run at boot
-
+* The Network Time Protocol deamon was enabled to run at boot:
   ```
   service ntpd start
   chkconfig ntpd on
   ```
-* Removed the HWADDR line from /etc/sysconfig/network-scripts/ifcfg-eth0
-* Time dependent file system checking is disabled: `tune2fs -i 0 /dev/vda1`
-* Count-dependent file system checking is enabled: `tune2fs -c 25 /dev/vda1`
-* Unhidden the GRUB menu
-* Changed the resolution to 1024x768
+* Removed the HWADDR line from `/etc/sysconfig/network-scripts/ifcfg-eth0`.
+* Time dependent file system checking was disabled: `tune2fs -i 0 /dev/vda1`.
+* Count-dependent file system checking was enabled: `tune2fs -c 25 /dev/vda1`.
+* Unhiddened the GRUB menu.
+* Changed the resolution to 1024x768:
   * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
-  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
-* Did a full update: `yum upgrade`
-* Cleaned the yum cache: `yum clean all`
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of
+    `/etc/default/grub`.
+* Did a full update: `yum upgrade`.
+* Cleaned the yum cache: `yum clean all`.
 
 ## Fedora Desktop
-The image is based on the Fedora 23 MATE Compiz spin. The following extra configurations where made before running snf-image-creator:
 
-* A setarated `/boot` partition was added during the installation process
-* A unprivileged user with username `user` was added during the installation process
+The image is based on the Fedora 23 MATE Compiz spin. The following extra
+configurations where made before running snf-image-creator:
+
+* A separate `/boot` partition was added during the installation process.
+* A unprivileged user with username `user` was added during the installation process.
 * Installed the following services:
   * X2Go server: `yum install x2goserver`
-* The ACPI Daemon was enabled to run at boot
+* The ACPI Daemon was enabled to run at boot:
   * `HandlePowerKey=ignore` was put in `/etc/systemd/logind.conf`
   * `yum install acpid`
   * `systemctl enable acpid`
-* Enabled ssh at startup: `systemctl enable sshd.service`
+* Enabled ssh at startup: `systemctl enable sshd.service`.
 * Disabled time-dependent file system checking:
-
   ```
   tune2fs -i 0 /dev/vda1
   tune2fs -i 0 /dev/vda2
   ```
 * Enabled count-dependent file system checking:
-
   ```
   tune2fs -c 25 /dev/vda1
   tune2fs -c 25 /dev/vda2
   ```
-* Changed resolution to 1024x768
-  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub` (not needed any more)
-  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
-  * Created the file `/etc/X11/xorg.conf.d/40-monitor.conf` with the following content:
-
+* Changed resolution to 1024x768:
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub` (not needed any more).
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of
+    `/etc/default/grub`.
+  * Created the file `/etc/X11/xorg.conf.d/40-monitor.conf` with the following
+    content:
     ```
     Section "Monitor"
       Identifier "VGA-0"
       Option "PreferredMode" "1024x768"
     EndSection
     ```
-* Did a full update: `dnf upgrade`
-* Cleared the yum cache: `dnf clean all`
+* Did a full update: `dnf upgrade`.
+* Cleared the yum cache: `dnf clean all`.
 
 ## Ubuntu Desktop
-Ubuntu Desktop is a default Ubuntu MATE 16.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
 
-* A user with username `user` and name `User` was added
-* Predictable Network Interface Names were disabled by appending `net.ifnames=0 biosdevname=0` to `GRUB_CMDLINE_LINUX` in `/etc/default/grub` and rerunning:
-  ```
-  sudo update-grub
-  ```
-* Grub menu was unhidden by commenting out `GRUB_HIDDEN_TIMEOUT` and `GRUB_HIDDEN_TIMEOUT_QUIET` in `/etc/default/grub` and rerunning:
+Ubuntu Desktop is a default Ubuntu MATE 16.04 LTS system. The following extra
+configuration tasks where performed before running snf-image-creator:
 
-  ```
-  sudo update-grub
-  ```
-* Changed resolution to 1024x768
-  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
-  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
-  * Created the file `/etc/X11/xorg.conf.d/40-monitor.conf` with the following content:
-
+* A user with username `user` and name `User` was added.
+* Predictable Network Interface Names were disabled by appending `net.ifnames=0
+  biosdevname=0` to `GRUB_CMDLINE_LINUX` in `/etc/default/grub` and re-running:
+  `sudo update-grub`.
+* Grub menu was unhiddened by commenting out `GRUB_HIDDEN_TIMEOUT` and
+  `GRUB_HIDDEN_TIMEOUT_QUIET` in `/etc/default/grub` and re-running: `sudo
+  update-grub`.
+* Changed resolution to 1024x768:
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`.
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of
+    `/etc/default/grub`.
+  * Created the file `/etc/X11/xorg.conf.d/40-monitor.conf` with the following
+    content:
     ```
     Section "Monitor"
       Identifier "VGA-0"
@@ -180,37 +173,42 @@ Ubuntu Desktop is a default Ubuntu MATE 16.04 LTS system. The following extra co
   * The ACPI Daemon:`sudo apt-get install acpid`
   * The OpenSSH server:`sudo apt-get install openssh-server`
   * The Network Time Protocol daemon:`sudo apt-get install ntp`
-* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
-* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
-* Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key be handled by acpid
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the
+  Network Manager to manage all the interfaces.
+* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports
+  IPv6.
+* Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key
+  be handled by acpid.
 * Installed x2goserver:
-
   ```
   sudo add-apt-repository ppa:x2go/stable
   sudo apt-get update
   sudo apt-get install x2goserver*
   ```
-* Added greek locale by executing: `sudo locale-gen el_GR.UTF-8`
-* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
-* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
-* Disabled guest session in lighdm: `sudo sh -c 'printf "[SeatDefaults]\nallow-guest=false\n" >/usr/share/lightdm/lightdm.conf.d/50-no-guest.conf'`
-* Performed a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
-* Cleared the local apt reporistory: `sudo apt-get clean`
+* Added Greek locale by executing: `sudo locale-gen el_GR.UTF-8`.
+* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`.
+* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`.
+* Disabled guest session in lighdm: `sudo sh -c 'printf
+  "[SeatDefaults]\nallow-guest=false\n" >
+  /usr/share/lightdm/lightdm.conf.d/50-no-guest.conf'`.
+* Performed a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`.
+* Cleared the local apt reporistory: `sudo apt-get clean`.
 
 ## Ubuntu Desktop (old)
-Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
 
-* A user with username `user` and name `User` was added
-* Grub menu was unhidden by commenting out `GRUB_HIDDEN_TIMEOUT` and `GRUB_HIDDEN_TIMEOUT_QUIET` in `/etc/default/grub` and rerunning:
+Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra
+configuration tasks where performed before running snf-image-creator:
 
-  ```
-  sudo update-grub
-  ```
-* Changed resolution to 1024x768
-  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
-  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
-  * Created the file `/etc/X11/xorg.conf.d/40-monitor.conf` with the following content:
-
+* A user with username `user` and name `User` was added.
+* Grub menu was unhidden by commenting out `GRUB_HIDDEN_TIMEOUT` and
+  `GRUB_HIDDEN_TIMEOUT_QUIET` in `/etc/default/grub` and re-running:
+  `sudo update-grub`.
+* Changed resolution to 1024x768:
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`.
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of
+    `/etc/default/grub`.
+  * Created the file `/etc/X11/xorg.conf.d/40-monitor.conf` with the following
+    content:
     ```
     Section "Monitor"
       Identifier "VGA-0"
@@ -221,22 +219,25 @@ Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configu
   * The ACPI Daemon:`sudo apt-get install acpid`
   * The OpenSSH server:`sudo apt-get install openssh-server`
   * The Network Time Protocol daemon:`sudo apt-get install ntp`
-* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
-* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
-* Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key be handled by acpid
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the
+  Network Manager to manage all the interfaces.
+* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports
+  IPv6.
+* Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key
+  be handled by acpid.
 * Installed x2goserver:
-
   ```
   sudo add-apt-repository ppa:x2go/stable
   sudo apt-get update
   sudo apt-get install x2goserver*
   ```
-* Added greek locale by executing: `sudo locale-gen el_GR.UTF-8`
-* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
-* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
-* Disabled guest session in lighdm: `sudo sh -c 'printf "[SeatDefaults]\nallow-guest=false\n" >/usr/share/lightdm/lightdm.conf.d/50-no-guest.conf'`
+* Added Greek locale by executing: `sudo locale-gen el_GR.UTF-8`.
+* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`.
+* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`.
+* Disabled guest session in lighdm: `sudo sh -c 'printf
+  "[SeatDefaults]\nallow-guest=false\n" >
+  /usr/share/lightdm/lightdm.conf.d/50-no-guest.conf'`.
 * Installed MATE and made it the default session by running:
-
   ```
   echo "deb http://repo.mate-desktop.org/archive/1.8/ubuntu $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mate-desktop.list
   wget -qO - http://mirror1.mate-desktop.org/debian/mate-archive-keyring.gpg | sudo apt-key add -
@@ -245,59 +246,59 @@ Ubuntu Desktop is a default Ubuntu 14.04 LTS system. The following extra configu
   sudo mv /usr/share/lightdm/lightdm.conf.d/50-ubuntu.conf /usr/share/lightdm/lightdm.conf.d/50-mate.conf
   sudo sed -i 's/ubuntu/mate/g' /usr/share/lighdm/lightdm.conf.d/50-mate.conf
   ```
-* Performed a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
-* Cleared the local apt reporistory: `sudo apt-get clean`
+* Performed a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`.
+* Cleared the local apt reporistory: `sudo apt-get clean`.
 
 ## Ubuntu Server
-Ubuntu Desktop is a default Ubuntu Server16.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
 
-* A user with username `user` and name `User` was added
-* Predictable Network Interface Names were disabled by appending `net.ifnames=0 biosdevname=0` to `GRUB_CMDLINE_LINUX` in `/etc/default/grub` and rerunning:
-  ```
-  sudo update-grub
-  ```
+Ubuntu Desktop is a default Ubuntu Server16.04 LTS system. The following extra
+configuration tasks where performed before running snf-image-creator:
 
-* Grub menu was unhidden by commenting out `GRUB_HIDDEN_TIMEOUT` and `GRUB_HIDDEN_TIMEOUT_QUIET` in `/etc/default/grub` and rerunning:
-
-  ```
-  sudo update-grub
-  ```
-* Changed resolution to 1024x768
-  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
-  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
-
+* A user with username `user` and name `User` was added.
+* Predictable Network Interface Names were disabled by appending `net.ifnames=0
+  biosdevname=0` to `GRUB_CMDLINE_LINUX` in `/etc/default/grub` and re-running:
+  `sudo update-grub`.
+* Grub menu was unhidden by commenting out `GRUB_HIDDEN_TIMEOUT` and
+  `GRUB_HIDDEN_TIMEOUT_QUIET` in `/etc/default/grub` and re-running:
+  `sudo update-grub`.
+* Changed resolution to 1024x768:
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`.
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of
+    `/etc/default/grub`.
 * The following extra packages are installed:
   * The ACPI Daemon:`sudo apt-get install acpid`
   * The OpenSSH server:`sudo apt-get install openssh-server`
   * The Network Time Protocol daemon:`sudo apt-get install ntp`
   * The Network Manager: `sudo apt-get install network-manager --no-install-recommends`
-* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
-* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
-* Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key be handled by acpid
-* Added greek locale by executing: `sudo locale-gen el_GR.UTF-8`
-* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
-* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
-* Performed a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
-* Cleared the local apt reporistory: `sudo apt-get clean`
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the
+  Network Manager to manage all the interfaces.
+* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports
+  IPv6.
+* Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key
+  be handled by acpid.
+* Added Greek locale by executing: `sudo locale-gen el_GR.UTF-8`.
+* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`.
+* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`.
+* Performed a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`.
+* Cleared the local apt reporistory: `sudo apt-get clean`.
 
 ## Kubuntu
-Ubuntu Desktop is a default Kubuntu 14.04 LTS system. The following extra configuration tasks where performed before running snf-image-creator:
 
-* A user with username `user` and name `User` was added
-* Predictable Network Interface Names were disabled by appending `net.ifnames=0 biosdevname=0` to `GRUB_CMDLINE_LINUX` in `/etc/default/grub` and rerunning:
-  ```
-  sudo update-grub
-  ```
-* Grub menu was unhidden by commenting out `GRUB_HIDDEN_TIMEOUT` and `GRUB_HIDDEN_TIMEOUT_QUIET` in `/etc/default/grub` and rerunning:
+Ubuntu Desktop is a default Kubuntu 14.04 LTS system. The following extra
+configuration tasks where performed before running snf-image-creator:
 
-  ```
-  sudo update-grub
-  ```
-* Changed resolution to 1024x768
-  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
-  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+* A user with username `user` and name `User` was added.
+* Predictable Network Interface Names were disabled by appending `net.ifnames=0
+  biosdevname=0` to `GRUB_CMDLINE_LINUX` in `/etc/default/grub` and re-running:
+  `sudo update-grub`.
+* Grub menu was unhidden by commenting out `GRUB_HIDDEN_TIMEOUT` and
+  `GRUB_HIDDEN_TIMEOUT_QUIET` in `/etc/default/grub` and re-running:
+  `sudo update-grub`.
+* Changed resolution to 1024x768:
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`.
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of
+    `/etc/default/grub`.
   * Created the file `/etc/X11/xorg.conf.d/40-monitor.conf` with the following content:
-
     ```
     Section "Monitor"
       Identifier "VGA-0"
@@ -308,34 +309,40 @@ Ubuntu Desktop is a default Kubuntu 14.04 LTS system. The following extra config
   * The ACPI Daemon:`sudo apt-get install acpid`
   * The OpenSSH server:`sudo apt-get install openssh-server`
   * The Network Time Protocol daemon:`sudo apt-get install ntp`
-* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the Network Manager to manage all the interfaces
-* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports IPv6
-* Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key be handled by acpid
+* Put `managed=true` in `/etc/NetworkManager/NetworkManager.conf` to allow the
+  Network Manager to manage all the interfaces.
+* Used `ftp.cc.uoc.gr` Debian mirror in `/etc/apt/sources.list` that supports
+  IPv6.
+* Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf` to let the Power Key
+  be handled by acpid.
 * Installed x2goserver:
-
   ```
   sudo add-apt-repository ppa:x2go/stable
   sudo apt-get update
   sudo apt-get install x2goserver*
   ```
-* Added greek locale by executing: `sudo locale-gen el_GR.UTF-8`
-* Add greek keyboard layout in KDE
-* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
-* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
-* Disabled guest session in lighdm: `sudo sh -c 'printf "[SeatDefaults]\nallow-guest=false\n" >/usr/share/lightdm/lightdm.conf.d/50-no-guest.conf'`
-* Performed a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`
-* Cleared the local apt reporistory: `sudo apt-get clean`
+* Added Greek locale by executing: `sudo locale-gen el_GR.UTF-8`.
+* Add Greek keyboard layout in KDE.
+* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`.
+* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`.
+* Disabled guest session in lighdm: `sudo sh -c 'printf
+  "[SeatDefaults]\nallow-guest=false\n" >
+  /usr/share/lightdm/lightdm.conf.d/50-no-guest.conf'`.
+* Performed a full upgrade: `sudo apt-get update && sudo apt-get dist-upgrade`.
+* Cleared the local apt reporistory: `sudo apt-get clean`.
 
 ## OpenSUSE Desktop
+
 This is a OpenSUSE 13.2 image with the following extra configurations:
+
 * An unprivileged user with username `user` and name `User` was added during the
   installation process.
 * Installed and configured acpid:
   * Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf`.
   * Run `zypper install acpid`.
-* Configure ssh:
-  * Install yast2-sshd by running: `zypper install yast2-sshd`
-  * Start yast
+* Configured ssh:
+  * Installed yast2-sshd by running: `zypper install yast2-sshd`.
+  * Started yast.
 * Changed resolution to 1024x768:
   * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`.
   * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of
@@ -362,7 +369,9 @@ This is a OpenSUSE 13.2 image with the following extra configurations:
 * Cleaned the local caches: `zypper clean`.
 
 ## OpenSUSE Server
+
 This is a OpenSUSE Leap 42.2 image with the following extra configurations:
+
 * During the installation process:
   * The EXT4 filesystem was used instead of Btrfs.
   * GRUB2 was installed in the MBR.
@@ -386,48 +395,56 @@ This is a OpenSUSE Leap 42.2 image with the following extra configurations:
 * Cleaned the local caches: `zypper clean`.
 
 ## Oracle Linux
-This is a minimal Oracle Linux 7.1 system. The following things have been tweaked before feeding the image to snf-image-creator:
 
-* Oracle's Unbreakable Enterprise Kernel has been installed
+This is a minimal Oracle Linux 7.1 system. The following things have been
+tweaked before feeding the image to snf-image-creator:
+
+* Oracle's Unbreakable Enterprise Kernel has been installed.
 * The following services were installed:
   * The ACPI Daemon: `yum install acpid`
   * The Network Time Protocol daemon: `yum install ntp`
   * The Network Manager: `yum install NetworkManager`
-
-* The ACPI Daemon was enabled to run at boot
-  * `HandlePowerKey=ignore` was put in `/etc/systemd/logind.conf`
+* The ACPI Daemon was enabled to run at boot:
+  * `HandlePowerKey=ignore` was put in `/etc/systemd/logind.conf`.
   * The following were executed:
-
     ```
     service acpid start
     chkconfig acpid on
     ```
-
-* The Network Time Protocol deamon was enabled to run at boot
-
+* The Network Time Protocol deamon was enabled to run at boot:
   ```
   service ntp start
   chkconfig ntpd on
   ```
-* Removed the HWADDR line from /etc/sysconfig/network-scripts/ifcfg-eth0
-* Time dependent file system checking is disabled: `tune2fs -i 0 /dev/vda1`
-* Count-dependent file system checking is enabled: `tune2fs -c 25 /dev/vda1`
-* Unhidden the GRUB menu
-* Changed the resolution to 1024x768
-  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
-  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
-* Did a full update: `yum upgrade`
-* Cleaned the yum cache: `yum clean all`
+* Removed the HWADDR line from /etc/sysconfig/network-scripts/ifcfg-eth0.
+* Time dependent file system checking is disabled: `tune2fs -i 0 /dev/vda1`.
+* Count-dependent file system checking is enabled: `tune2fs -c 25 /dev/vda1`.
+* Unhiddened the GRUB menu.
+* Changed the resolution to 1024x768:
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`.
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of
+    `/etc/default/grub`.
+* Did a full update: `yum upgrade`.
+* Cleaned the yum cache: `yum clean all`.
 
 ## Windows 2008 R2
-Windows 2008R2 is a default Windows 2008R2 Datacenter installation with the following extra configurations performed before feeding the image to snf-image-creator:
 
-* All VirtIO drivers were added to the driver database by browsing to the VirtIO driver CD and doing: `pnputil -a *.inf` (maybe installing spice guest tools is enough. It seems to contain the needed drivers).
-* "Do not show me this console at logon" for "Initial Configuration Tasks" was ticked
-* "Do not show me this console at logon" for "Server Manager" was ticked
-* Time and keyboard layout were set to greek
-* Remote Desktop was enabled: `Control Panel->System->Remote Settings->Remote->Allow connections from computers running any version of Remote Desktop`
-* Pings were enabled: `netsh advfirewall firewall add rule name="ICMP Allow incoming V4 echo request" protocol=icmpv4:8,any dir=in action=allow`
+Windows 2008R2 is a default Windows 2008R2 Datacenter installation with the
+following extra configurations performed before feeding the image to
+snf-image-creator:
+
+* All VirtIO drivers were added to the driver database by browsing to the VirtIO
+  driver CD and doing: `pnputil -a *.inf` (maybe installing spice guest tools is
+  enough. It seems to contain the needed drivers).
+* "Do not show me this console at logon" for "Initial Configuration Tasks" was
+  ticked.
+* "Do not show me this console at logon" for "Server Manager" was ticked.
+* Time and keyboard layout were set to Greek.
+* Remote Desktop was enabled: `Control Panel->System->Remote
+  Settings->Remote->Allow connections from computers running any version of
+  Remote Desktop`.
+* Pings were enabled: `netsh advfirewall firewall add rule name="ICMP Allow
+  incoming V4 echo request" protocol=icmpv4:8,any dir=in action=allow`.
 * Automatic restart on system failures was disabled:
   * Right-clicked on Computer and clicked Properties
   * Clicked on "Advanced system settings"
@@ -437,24 +454,38 @@ Windows 2008R2 is a default Windows 2008R2 Datacenter installation with the foll
   * Opened the Local Group Policy Editor: `GPEDIT.MSC`
   * Clicked: `Computer Configuration->Administrative Templates->System->Display Shutdown Event Tracker->Disabled`
 * Enabled Aero Theme:
-  * Enabled Desktop Experience Features: `Server Manager->Roles->Features->Add Features->Desktop Experience`
+  * Enabled Desktop Experience Features: `Server Manager->Roles->Features->Add
+    Features->Desktop Experience`
   * Started Themes Service: `Server Manager->Configuration->Services->Themes`
-  * Enable Windows 7 theme: `Control Panel->Personalization->Aero Themes->Windows 7`
-* Installed mozilla firefox
-* Used the Real-Time Clock: `C:\Windows\system32>bcdedit /set {default} USEPLATFORMCLOCK on`
-* Fixed the virtual memory size to 512MB: `Control Panel->System and Security->System->Advanced system settings->Performace->Settings->Advanced->Virtual memory->Change...`
-* Did a full update
+  * Enable Windows 7 theme: `Control Panel->Personalization->Aero
+    Themes->Windows 7`
+* Installed Mozilla Firefox.
+* Used the Real-Time Clock: `C:\Windows\system32>bcdedit /set {default}
+  USEPLATFORMCLOCK on`.
+* Fixed the virtual memory size to 512MB: `Control Panel->System and
+  Security->System->Advanced system
+  settings->Performace->Settings->Advanced->Virtual memory->Change...`.
+* Did a full update.
 
 ## Windows 2012/2012 R2
-Windows 2012 is a default Windows 2012 Datacenter installation with the following extra configurations performed before feeding the image to snf-image-creator:
-* All VirtIO drivers were added to the driver database by browsing to the VirtIO driver CD and doing: `pnputil -a *.inf` (maybe installing spice guest tools is enough. It seems to contain the needed drivers).
-* Time and keyboard layout were set to greek
-* Remote Desktop was enabled: `Control Panel->System->Remote Settings->Remote->Allow connections from computers running any version of Remote Desktop`
+
+Windows 2012 is a default Windows 2012 Datacenter installation with the
+following extra configurations performed before feeding the image to
+snf-image-creator:
+
+* All VirtIO drivers were added to the driver database by browsing to the VirtIO
+  driver CD and doing: `pnputil -a *.inf` (maybe installing spice guest tools is
+  enough. It seems to contain the needed drivers).
+* Time and keyboard layout were set to Greek.
+* Remote Desktop was enabled: `Control Panel->System->Remote
+  Settings->Remote->Allow connections from computers running any version of
+  Remote Desktop`.
 * Remote Management was disabled:
   * `Server Manager->Local Server->Remote management->Disabled`
   * `Control Panel->Windows Firewall->Allow an app or feature through Windows Firewall`
   * Unticked: Windows Remote Management
-* Pings were enabled: `netsh advfirewall firewall add rule name="ICMP Allow incoming V4 echo request" protocol=icmpv4:8,any dir=in action=allow`
+* Pings were enabled: `netsh advfirewall firewall add rule name="ICMP Allow
+  incoming V4 echo request" protocol=icmpv4:8,any dir=in action=allow`.
 * Automatic restart on system failures was disabled:
   * Right-clicked on Computer and clicked Properties
   * Clicked on "Advanced system settings"
@@ -462,18 +493,24 @@ Windows 2012 is a default Windows 2012 Datacenter installation with the followin
   * Unticked "Automatically Restart"
 * Disabled Shutdown Event Tracker:
   * Opened the Local Group Policy Editor: `GPEDIT.MSC`
-  * Clicked: `Computer Configuration->Administrative Templates->System->Display Shutdown Event Tracker->Disabled`
-* Enabled Desktop Experience: `dism /online /enable-feature /all /featurename:DesktopExperience`
-* Installed mozilla firefox
-* Used the Real-Time Clock: `C:\Windows\system32>bcdedit /set {default} USEPLATFORMCLOCK on`
-* Fixed the virtual memory size to 512MB: `Control Panel->System and Security->System->Advanced system settings->Performace->Settings->Advanced->Virtual memory->Change...`
-* Did a full update
+  * Clicked: `Computer Configuration->Administrative Templates->System->Display
+    Shutdown Event Tracker->Disabled`
+* Enabled Desktop Experience: `dism /online /enable-feature /all
+  /featurename:DesktopExperience`.
+* Installed Mozilla Firefox.
+* Used the Real-Time Clock: `C:\Windows\system32>bcdedit /set {default}
+  USEPLATFORMCLOCK on`.
+* Fixed the virtual memory size to 512MB: `Control Panel->System and
+  Security->System->Advanced system
+  settings->Performace->Settings->Advanced->Virtual memory->Change...`.
+* Did a full update.
 
 ## FreeBSD
-FreeBSD is a minimal FreeBSD 10 system with the following extra configuration steps done:
+
+FreeBSD is a minimal FreeBSD 10 system with the following extra configuration
+steps done:
 
 * Loaded the VirtIO drivers before booting:
-
   ```sh
   cat >> /boot/loader.conf <<EOF
   virtio_load="YES"
@@ -483,9 +520,9 @@ FreeBSD is a minimal FreeBSD 10 system with the following extra configuration st
   virtio_balloon_load="YES"
   EOF
   ```
-* Changed block device names in `/etc/fstab` if needed: `sed -i.bak -Ee 's|/dev/ada?|/dev/vtbd|' /etc/fstab`
-* Enabled ssh, ntpd and greek keyboard:
-
+* Changed block device names in `/etc/fstab` if needed: `sed -i.bak -Ee
+  's|/dev/ada?|/dev/vtbd|' /etc/fstab`.
+* Enabled ssh, ntpd and Greek keyboard:
   ```sh
   cat >> /etc/rc.conf <<EOF
   ssh_enable="YES"
@@ -493,15 +530,9 @@ FreeBSD is a minimal FreeBSD 10 system with the following extra configuration st
   keymap="el.iso07.kbd"
   EOF
   ```
-
-* Permit root login in ssh:
-
-  ```sh
-  echo "PermintRootLogin yes" >> /etc/ssh/sshd_config
-  ```
-
-* Added greek support in csh:
-
+* Permitted root login in ssh: `echo "PermintRootLogin yes" >>
+  /etc/ssh/sshd_config`.
+* Added Greek support in csh:
   ```sh
   cat >> /etc/csh.cshrc <<EOF
   setenv LANG "C"
@@ -511,28 +542,31 @@ FreeBSD is a minimal FreeBSD 10 system with the following extra configuration st
   EOF
   ```
 * Performed a full update:
-
   ```sh
   freebsd-update fetch
   freebsd-update install
   ```
+
 ## CoreOS
-CoreOS is a default CoreOS stable qcow2 image after having converted it to raw and having shrunk the root filesystem like this:
+
+CoreOS is a default CoreOS stable qcow2 image after having converted it to raw
+and having shrunk the root filesystem like this:
+
 ```sh
-#Download the image
+# Download the image
 wget http://stable.release.core-os.net/amd64-usr/current/coreos_production_qemu_image.img.bz2
 bunzip2 coreos_production_qemu_image.img.bz2
-#Convert it to raw
+# Convert it to raw
 qemu-nbd -c /dev/nbd0 coreos_production_qemu_image.img
 dd if=/dev/nbd0 of=coreos-<version>-1-x86_64.diskdump
 qemu-nbd -d /dev/nbd0
-#Shrink the file system
+# Shrink the file system
 kpartx -a /srv/okeanos/coreos-<version>-1-x86_64.diskdump
 resize2fs -M /dev/mapper/loop0p9
 kpartx -d /srv/okeanos/coreos-<version>-1-x86_64.diskdump
-#Shrink the partition
+# Shrink the partition
 cgpt -i 9 -s <new_root_size>  /srv/okeanos/coreos-<version>-1-x86_64.diskdump
-#Shrink the image
+# Shrink the image
 truncate -s (<last_root_sector>+1+4096)*512 /srv/okeanos/coreos-<version>-1-x86_64.diskdump
 # Fix GPT table
 gdisk -l /srv/okeanos/coreos-<version>-1-x86_64.diskdump
