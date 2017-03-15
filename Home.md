@@ -328,35 +328,38 @@ Ubuntu Desktop is a default Kubuntu 14.04 LTS system. The following extra config
 
 ## OpenSUSE Desktop
 This is a OpenSUSE 13.2 image with the following extra configurations:
-* An unprivileged user with username `user` and name `User` was added during the installation process.
+* An unprivileged user with username `user` and name `User` was added during the
+  installation process.
 * Installed and configured acpid:
-  * Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf`
-  * Run: `zypper install acpid`
+  * Put `HandlePowerKey=ignore` in `/etc/systemd/logind.conf`.
+  * Run `zypper install acpid`.
 * Configure ssh:
-  * Install yast2-sshd by running: `zypper in yast2-sshd`
+  * Install yast2-sshd by running: `zypper install yast2-sshd`
   * Start yast
-* Changed resolution to 1024x768
-  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
-  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
+* Changed resolution to 1024x768:
+  * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`.
+  * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of
+    `/etc/default/grub`.
   * Created the file `/etc/X11/xorg.conf.d/40-monitor.conf` with the following content:
-
     ```
     Section "Monitor"
       Identifier "VGA-0"
       Option "PreferredMode" "1024x768"
     EndSection
     ```
-* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`
-* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`
-* Configured ntp from yast2
+* Disabled time-dependent file system checking: `tune2fs -i 0 /dev/vda1`.
+* Enabled count-dependent file system checking: `tune2fs -c 25 /dev/vda1`.
+* Configured the NTP service from yast2.
 * Installed x2goserver:
-  * Added the x2go repository: `zypper ar -f obs://X11:RemoteDesktop:x2go/openSUSE_13.2 x2go`
-  * Runned: `zypper in x2goserver`
-* Installed GRUB in the MBR (it was on the first partition) from yast: yast->System->BootLoader
-* Enabled the Network Manager: http://doc.opensuse.org/documentation/html/openSUSE_113/opensuse-startup/cha.nm.html#sec.nm.activate
-* Opened ssh, dhcp and dhcpv6 ports in the firewall
-* Performed a full upgrade: `zypper update`
-* Cleaned the local caches: `zypper clean`
+  * Added the x2go repository: `zypper ar -f
+    obs://X11:RemoteDesktop:x2go/openSUSE_13.2 x2go`.
+  * Run `zypper in x2goserver`.
+* Installed GRUB in the MBR (it was on the first partition) from yast (`yast` ->
+  `System` -> `BootLoader`).
+* Enabled the Network Manager.
+* Opened SSH, DHCP and DHCPv6 ports in the firewall.
+* Performed a full upgrade: `zypper update`.
+* Cleaned the local caches: `zypper clean`.
 
 ## OpenSUSE Server
 This is a OpenSUSE Leap 42.2 image with the following extra configurations:
