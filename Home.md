@@ -265,7 +265,7 @@ Ubuntu Desktop is a default Ubuntu Server16.04 LTS system. The following extra c
 * Changed resolution to 1024x768
   * Added `GRUB_GFXMODE=1024x768` in `/etc/default/grub`
   * Appended `video=1024x768` in the `GRUB_CMDLINE_LINUX_DEFAULT` variable of `/etc/default/grub`
-  
+
 * The following extra packages are installed:
   * The ACPI Daemon:`sudo apt-get install acpid`
   * The OpenSSH server:`sudo apt-get install openssh-server`
@@ -476,11 +476,11 @@ FreeBSD is a minimal FreeBSD 10 system with the following extra configuration st
 
   ```sh
   cat >> /boot/loader.conf <<EOF
-  virtio_load="YES" 
-  virtio_pci_load="YES" 
-  virtio_blk_load="YES" 
-  if_vtnet_load="YES" 
-  virtio_balloon_load="YES" 
+  virtio_load="YES"
+  virtio_pci_load="YES"
+  virtio_blk_load="YES"
+  if_vtnet_load="YES"
+  virtio_balloon_load="YES"
   EOF
   ```
 * Changed block device names in `/etc/fstab` if needed: `sed -i.bak -Ee 's|/dev/ada?|/dev/vtbd|' /etc/fstab`
@@ -495,7 +495,7 @@ FreeBSD is a minimal FreeBSD 10 system with the following extra configuration st
   ```
 
 * Permit root login in ssh:
-  
+
   ```sh
   echo "PermintRootLogin yes" >> /etc/ssh/sshd_config
   ```
@@ -504,9 +504,9 @@ FreeBSD is a minimal FreeBSD 10 system with the following extra configuration st
 
   ```sh
   cat >> /etc/csh.cshrc <<EOF
-  setenv LANG "C" 
-  setenv LC_CTYPE "el_GR.UTF-8" 
-  setenv LC_COLLATE "el_GR.UTF-8" 
+  setenv LANG "C"
+  setenv LC_CTYPE "el_GR.UTF-8"
+  setenv LC_COLLATE "el_GR.UTF-8"
   unsetenv LC_ALL LC_MESSAGES LC_MONETARY LC_NUMERIC LC_TIME
   EOF
   ```
