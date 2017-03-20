@@ -507,21 +507,9 @@ snf-image-creator:
 
 ## FreeBSD
 
-FreeBSD is a minimal FreeBSD 10 system with the following extra configuration
+FreeBSD is a minimal FreeBSD 11 system with the following extra configuration
 steps done:
 
-* Loaded the VirtIO drivers before booting:
-  ```sh
-  cat >> /boot/loader.conf <<EOF
-  virtio_load="YES"
-  virtio_pci_load="YES"
-  virtio_blk_load="YES"
-  if_vtnet_load="YES"
-  virtio_balloon_load="YES"
-  EOF
-  ```
-* Changed block device names in `/etc/fstab` if needed: `sed -i.bak -Ee
-  's|/dev/ada?|/dev/vtbd|' /etc/fstab`.
 * Enabled ssh, ntpd and Greek keyboard:
   ```sh
   cat >> /etc/rc.conf <<EOF
